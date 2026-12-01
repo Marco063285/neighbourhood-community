@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements | Neighbourhood Community</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <span class="brand">Neighbourhood Community</span>
+      <a href="announcements.html" class="active">Announcements</a>
+      <a href="events.html">Events</a>
+      <div class="user-box">
+        <span id="currentUser"></span>
+        <!-- Temporary: replaced by Member 1's login -->
+        <select id="roleSwitcher" title="Test as role">
+          <option>Admin</option>
+          <option>Community Leader</option>
+          <option>Resident</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Community announcements</h1>
+      <button class="btn btn-primary admin-only" id="newBtn">+ New announcement</button>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search announcements...">
+      <select id="filterCategory">
+        <option value="">All categories</option>
+        <option>General</option>
+        <option>Urgent</option>
+        <option>Security</option>
+        <option>Events</option>
+      </select>
+    </div>
+
+    <div class="list" id="list"></div>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog">
+      <h2 id="formTitle">New announcement</h2>
+      <input type="hidden" name="id">
+      <label>Title
+        <input name="title" required maxlength="120">
+      </label>
+      <label>Content
+        <textarea name="content" rows="5" required maxlength="2000"></textarea>
+      </label>
+      <label>Category
+        <select name="category">
+          <option>General</option>
+          <option>Urgent</option>
+          <option>Security</option>
+          <option>Events</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="pinned"> Pin to top</label>
+      <div class="form-actions">
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Publish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/announcements.js"></script>
+</body>
+</html>
