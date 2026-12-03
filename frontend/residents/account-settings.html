@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings | Neighbourhood Community</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="../index.html" class="brand">Neighbourhood Community</a>
+    <nav><a href="../auth/login.html">Logout</a></nav>
+</header>
+
+<div class="page-container">
+
+    <aside class="sidebar">
+        <h3>My Account</h3>
+        <a href="profile.html">My Profile</a>
+        <a href="edit-profile.html">Edit Profile</a>
+        <a href="account-settings.html" class="active">Account Settings</a>
+        <a href="resident-dashboard.html">Dashboard</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-heading">
+            <div>
+                <h1>Account Settings</h1>
+                <p>Manage your account preferences and security.</p>
+            </div>
+        </div>
+
+        <section class="profile-card">
+
+            <h3>Change Password</h3>
+
+            <form id="changePasswordForm">
+
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" required>
+                    <small class="error"></small>
+                </div>
+
+                <br>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required>
+                    <small class="error"></small>
+                </div>
+
+                <br>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" required>
+                    <small class="error"></small>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Update Password
+                </button>
+
+                <p id="settingsMessage" aria-live="polite"></p>
+
+            </form>
+
+            <hr style="margin-top:30px">
+
+            <h3>Account Information</h3>
+
+            <p style="margin-bottom:15px">
+                Your account role:
+                <strong>Resident</strong>
+            </p>
+
+            <p style="margin-bottom:20px">
+                Account status:
+                <strong class="active-text">Active</strong>
+            </p>
+
+            <h3>Account Actions</h3>
+
+            <p style="color:#718096;margin:10px 0 20px">
+                Contact your community administrator if you need assistance
+                with account suspension or deactivation.
+            </p>
+
+            <button type="button" class="btn-secondary" id="logoutButton">
+                Logout
+            </button>
+
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    &copy; 2026 Neighbourhood Community. All rights reserved.
+</footer>
+
+<script src="profile.js"></script>
+</body>
+</html>s

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Neighbourhood Community</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="../index.html" class="brand">Neighbourhood Community</a>
+    <nav>
+        <a href="../auth/login.html">Logout</a>
+    </nav>
+</header>
+
+<div class="page-container">
+
+    <aside class="sidebar">
+        <h3>My Account</h3>
+        <a href="profile.html" class="active">My Profile</a>
+        <a href="edit-profile.html">Edit Profile</a>
+        <a href="account-settings.html">Account Settings</a>
+        <a href="../dashboard/index.html">Dashboard</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-heading">
+            <div>
+                <h1>My Profile</h1>
+                <p>View and manage your resident information.</p>
+            </div>
+            <a href="edit-profile.html" class="btn-primary">Edit Profile</a>
+        </div>
+
+        <section class="profile-card">
+
+            <div class="profile-header">
+                <div class="avatar" id="profileAvatar">R</div>
+                <div>
+                    <h2 id="displayName">Resident Name</h2>
+                    <p>Community Resident</p>
+                    <span class="status">Active Account</span>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>Personal Information</h3>
+
+            <div class="details-grid">
+
+                <div class="detail">
+                    <span>Full Name</span>
+                    <strong id="fullName">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Email Address</span>
+                    <strong id="email">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Phone Number</span>
+                    <strong id="phone">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>House Number</span>
+                    <strong id="houseNumber">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Residential Address</span>
+                    <strong id="address">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Neighbourhood</span>
+                    <strong id="neighbourhood">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>User Role</span>
+                    <strong>Resident</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Account Status</span>
+                    <strong class="active-text">Active</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    &copy; 2026 Neighbourhood Community. All rights reserved.
+</footer>
+
+<script src="profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | Neighbourhood Community</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="../index.html" class="brand">Neighbourhood Community</a>
+    <nav><a href="../auth/login.html">Logout</a></nav>
+</header>
+
+<div class="page-container">
+
+    <aside class="sidebar">
+        <h3>My Account</h3>
+        <a href="profile.html">My Profile</a>
+        <a href="edit-profile.html" class="active">Edit Profile</a>
+        <a href="account-settings.html">Account Settings</a>
+        <a href="../dashboard/index.html">Dashboard</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-heading">
+            <div>
+                <h1>Edit My Profile</h1>
+                <p>Update your personal and residential details.</p>
+            </div>
+        </div>
+
+        <section class="profile-card">
+
+            <form id="editProfileForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                        <small class="error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                        <small class="error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                        <small class="error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="houseNumber">House Number</label>
+                        <input type="text" id="houseNumber" required>
+                        <small class="error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Residential Address</label>
+                        <input type="text" id="address" required>
+                        <small class="error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="neighbourhood">Neighbourhood</label>
+                        <input type="text" id="neighbourhood" required>
+                        <small class="error"></small>
+                    </div>
+
+                </div>
+
+                <p id="profileMessage" aria-live="polite"></p>
+
+                <div class="button-group">
+                    <a href="profile.html" class="btn-secondary">Cancel</a>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    &copy; 2026 Neighbourhood Community. All rights reserved.
+</footer>
+
+<script src="profile.js"></script>
+</body>
+</html>
