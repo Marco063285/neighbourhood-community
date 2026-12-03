@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neighbourhood Community | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- PDF Export Libraries -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fas fa-house-user"></i>
+                <span>Neighbourhood</span>
+            </div>
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <nav>
+                <a href="#" class="active">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+
+                <a href="#">
+                    <i class="fas fa-users"></i> Residents
+                </a>
+
+                <a href="#">
+                    <i class="fas fa-bullhorn"></i> Announcements
+                </a>
+
+                <a href="#">
+                    <i class="fas fa-calendar-alt"></i> Events
+                </a>
+
+                <a href="#">
+                    <i class="fas fa-comments"></i> Complaints
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+
+                <a href="#">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back, Administrator!</p>
+                </div>
+
+                <div class="admin-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome">
+                <div>
+                    <h2>Community Overview</h2>
+                    <p>Manage and monitor your neighbourhood activities in one place.</p>
+                </div>
+
+                <i class="fas fa-leaf"></i>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <p>Total Residents</p>
+                        <h2 id="residentsCount">--</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div>
+                        <p>Announcements</p>
+                        <h2 id="announcementsCount">--</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <p>Community Events</p>
+                        <h2 id="eventsCount">--</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div>
+                        <p>Complaints</p>
+                        <h2 id="complaintsCount">--</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Recent Community Activities -->
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Recent Community Activities</h3>
+                        <p>Keep track of what is happening in your neighbourhood.</p>
+                    </div>
+
+                    <button id="exportReportBtn" class="export-btn">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activityTable">
+                            <tr>
+                                <td colspan="3">
+                                    Activity information will appear here.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                © 2026 Neighbourhood Community
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
