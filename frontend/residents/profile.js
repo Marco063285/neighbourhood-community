@@ -54,6 +54,14 @@ if (document.getElementById("displayName")) {
     document.getElementById("profileAvatar").textContent =
         (profileData.fullName || "R").charAt(0).toUpperCase();
 }
+const photo = document.getElementById("profilePhoto");
+
+if (photo && profileData.profilePicture) {
+    photo.src = profileData.profilePicture;
+    photo.style.display = "block";
+
+    document.getElementById("profileAvatar").style.display = "none";
+}
 
 
 // ===================================
@@ -117,7 +125,7 @@ if (editForm) {
             updatedProfile[id] =
                 document.getElementById(id).value.trim();
         });
-
+        updatedProfile.profilePicture = selectedPicture;    
         saveProfile(updatedProfile);
 
         document.getElementById("profileMessage").textContent =
@@ -202,4 +210,52 @@ if (logoutButton) {
 
     });
 
+}// ===================================
+// PROFILE PICTURE UPLOAD
+// ===================================
+
+const pictureInput = document.getElementById("profilePicture");
+const imagePreview = document.getElementById("imagePreview");
+
+let selectedPicture = getProfile().profilePicture || "";
+
+if (pictureInput) {
+
+    if (selectedPicture) {
+        imagePreview.src = selectedPicture;
+        imagePreview.style.display = "block";
+    }
+
+    pictureInput.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        const error = this.parentElement.querySelector(".error");
+        error.textContent = "";
+
+        if (!file.type.startsWith("image/")) {
+            error.textContent = "Please select an image.";
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            error.textContent = "Image must not exceed 2MB.";
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+            selectedPicture = event.target.result;
+            imagePreview.src = selectedPicture;
+            imagePreview.style.display = "block";
+        };
+
+        reader.readAsDataURL(file);
+
+    });
 }

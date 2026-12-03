@@ -280,3 +280,20 @@ footer {
         font-size: 17px;
     }
 }
+.avatar-container {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+}
+
+.avatar-container .avatar {
+    width: 100%;
+    height: 100%;
+}
+
+.avatar-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}

@@ -35,6 +35,18 @@
         <section class="profile-card">
 
             <form id="editProfileForm">
+                <div class="form-group">
+    <label for="profilePicture">Profile Picture</label>
+
+    <input type="file" id="profilePicture"
+           accept="image/png,image/jpeg,image/webp">
+
+    <img id="imagePreview" src="" alt="Image preview"
+         style="display:none;width:100px;height:100px;
+         object-fit:cover;border-radius:50%;margin-top:15px;">
+
+    <small class="error"></small>
+</div>
 
                 <div class="form-grid">
 
