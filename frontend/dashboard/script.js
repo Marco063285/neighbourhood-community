@@ -47,10 +47,20 @@ console.log("Neighbourhood Community Dashboard loaded successfully.");
 
 // 4. DISPLAY SAMPLE COMMUNITY STATISTICS
 
+// Real counts from the modules (browser storage); sample value if empty.
+function countFromModule(key, sample) {
+    try {
+        const list = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(list) ? list.length : sample;
+    } catch {
+        return sample;
+    }
+}
+
 const statistics = {
     residents: 120,
-    announcements: 15,
-    events: 8,
+    announcements: countFromModule("nc_announcements", 15),
+    events: countFromModule("nc_events", 8),
     complaints: 6
 };
 

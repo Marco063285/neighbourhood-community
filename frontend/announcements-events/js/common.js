@@ -15,17 +15,8 @@ function toast(message, type = "ok") {
   setTimeout(() => el.remove(), 3000);
 }
 
-// Role switcher in the header: lets you test Admin vs Resident views
-// until Member 1's login is integrated.
-function initRoleSwitcher(onChange) {
-  const select = document.getElementById("roleSwitcher");
-  const label = document.getElementById("currentUser");
-  const refresh = () => {
-    const u = Store.currentUser();
-    select.value = u.role;
-    label.textContent = u.name;
-    document.body.classList.toggle("can-manage", Store.canManage());
-  };
-  select.addEventListener("change", () => { Store.setRole(select.value); refresh(); onChange(); });
-  refresh();
+// The shared menu (frontend/js/nav.js) shows the user and the role switcher.
+// Here we only show or hide the admin buttons for the current role.
+function initRoleSwitcher() {
+  document.body.classList.toggle("can-manage", Store.canManage());
 }
