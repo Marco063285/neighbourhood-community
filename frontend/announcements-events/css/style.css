@@ -46,7 +46,7 @@ main { max-width: 1000px; margin: 24px auto; padding: 0 20px; }
 .badge.full { background: #eee; color: var(--muted); }
 
 /* Buttons */
-.btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: .9rem; }
+.btn { display: inline-block; text-decoration: none; border: 1px solid var(--border); background: #fff; color: var(--text); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: .9rem; }
 .btn:hover { background: #f0f3f1; }
 .btn-primary { background: var(--green); border-color: var(--green); color: #fff; }
 .btn-primary:hover { background: var(--green-dark); }

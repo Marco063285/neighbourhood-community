@@ -8,25 +8,34 @@ const filterWhen = document.getElementById("filterWhen");
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-async function render() {
+// Participant names: only Admins and Community Leaders can see them.
+async function participants(e) {
+  if (!e.registeredCount) return "none yet";
+  try { return (await Store.registrations(e.id)).map(r => escapeHtml(r.userName)).join(", "); }
+  catch { return `${e.registeredCount} registered`; }
+}
+
+async function renderList() {
   const q = search.value.trim().toLowerCase();
   const when = filterWhen.value;
-  const user = Store.currentUser();
   const events = (await Store.listEvents()).filter(e =>
     (when === "all" || (when === "upcoming" ? e.date >= today() : e.date < today())) &&
     (!q || e.title.toLowerCase().includes(q) || e.description.toLowerCase().includes(q) || e.location.toLowerCase().includes(q)));
 
   if (!events.length) { listEl.innerHTML = `<div class="empty">No events found.</div>`; return; }
 
+  const manager = Store.canManage();
+  const loggedIn = !!Store.currentUser().token;
   const cards = await Promise.all(events.map(async e => {
-    const regs = await Store.registrations(e.id);
-    const isRegistered = regs.some(r => r.userId === user.id);
-    const isFull = e.capacity && regs.length >= e.capacity;
+    const isRegistered = e.isRegistered;
+    const isFull = e.capacity && e.registeredCount >= e.capacity;
     const isPast = e.date < today();
-    const spots = e.capacity ? `${regs.length} / ${e.capacity} registered` : `${regs.length} registered`;
+    const spots = e.capacity ? `${e.registeredCount} / ${e.capacity} registered` : `${e.registeredCount} registered`;
 
     let regButton = "";
-    if (!isPast) {
+    if (!isPast && !loggedIn) {
+      regButton = `<a class="btn btn-primary" href="../auth/login.html">Log in to register</a>`;
+    } else if (!isPast) {
       regButton = isRegistered
         ? `<button class="btn" data-unregister="${e.id}">Cancel my registration</button>`
         : `<button class="btn btn-primary" data-register="${e.id}" ${isFull ? "disabled" : ""}>${isFull ? "Event full" : "Register"}</button>`;
@@ -48,7 +57,7 @@ async function render() {
           <button class="btn admin-only" data-edit="${e.id}">Edit</button>
           <button class="btn btn-danger admin-only" data-delete="${e.id}">Delete</button>
         </div>
-        <div class="attendees admin-only">Participants: ${regs.length ? regs.map(r => escapeHtml(r.userName)).join(", ") : "none yet"}</div>
+        ${manager ? `<div class="attendees">Participants: ${await participants(e)}</div>` : ""}
       </article>`;
   }));
   listEl.innerHTML = cards.join("");
@@ -107,6 +116,10 @@ document.getElementById("newBtn").addEventListener("click", () => openForm());
 document.getElementById("cancelBtn").addEventListener("click", () => dialog.close());
 search.addEventListener("input", render);
 filterWhen.addEventListener("change", render);
+
+function render() {
+  return renderList().catch(err => { listEl.innerHTML = `<div class="empty">${escapeHtml(err.message)}</div>`; });
+}
 
 initRoleSwitcher(render);
 render();

@@ -47,20 +47,11 @@ console.log("Neighbourhood Community Dashboard loaded successfully.");
 
 // 4. DISPLAY SAMPLE COMMUNITY STATISTICS
 
-// Real counts from the modules (browser storage); sample value if empty.
-function countFromModule(key, sample) {
-    try {
-        const list = JSON.parse(localStorage.getItem(key));
-        return Array.isArray(list) ? list.length : sample;
-    } catch {
-        return sample;
-    }
-}
-
+// Sample values, replaced by the real numbers from the database (section 5b).
 const statistics = {
     residents: 120,
-    announcements: countFromModule("nc_announcements", 15),
-    events: countFromModule("nc_events", 8),
+    announcements: 15,
+    events: 8,
     complaints: 6
 };
 
@@ -115,6 +106,55 @@ activities.forEach(item => {
 });
 
 console.log("Dashboard statistics and activities loaded.");
+
+
+// 5b. LOAD REAL DATA FROM THE DATABASE (backend API)
+// If the backend is not running, the sample values above stay on screen.
+
+const API = location.port === "3000" ? "/api" : "http://localhost:3000/api";
+
+fetch(API + "/stats")
+    .then(response => {
+        if (!response.ok) throw new Error("API error");
+        return response.json();
+    })
+    .then(data => {
+        statistics.residents = data.residents;
+        statistics.announcements = data.announcements;
+        statistics.events = data.events;
+        statistics.complaints = data.complaints;
+
+        document.getElementById("residentsCount").textContent = statistics.residents;
+        document.getElementById("announcementsCount").textContent = statistics.announcements;
+        document.getElementById("eventsCount").textContent = statistics.events;
+        document.getElementById("complaintsCount").textContent = statistics.complaints;
+
+        // Replace the sample activities (the PDF export uses this list too)
+        activities.length = 0;
+        data.activities.forEach(item => {
+            activities.push({
+                activity: item.activity,
+                type: item.type,
+                date: new Date(item.date.replace(" ", "T")).toLocaleDateString("en-GB", {
+                    day: "2-digit", month: "short", year: "numeric"
+                })
+            });
+        });
+
+        activityTable.innerHTML = "";
+        activities.forEach(item => {
+            const row = document.createElement("tr");
+            ["activity", "type", "date"].forEach(key => {
+                const cell = document.createElement("td");
+                cell.textContent = item[key];
+                row.appendChild(cell);
+            });
+            activityTable.appendChild(row);
+        });
+
+        console.log("Dashboard loaded with real data from the database.");
+    })
+    .catch(() => console.log("Backend not reachable: showing sample data."));
 
 
 // 6. EXPORT DASHBOARD REPORT AS A BRANDED PDF

@@ -6,7 +6,7 @@ const F = form.elements;
 const search = document.getElementById("search");
 const filterCategory = document.getElementById("filterCategory");
 
-async function render() {
+async function renderList() {
   const q = search.value.trim().toLowerCase();
   const cat = filterCategory.value;
   const items = (await Store.listAnnouncements()).filter(a =>
@@ -75,6 +75,10 @@ document.getElementById("newBtn").addEventListener("click", () => openForm());
 document.getElementById("cancelBtn").addEventListener("click", () => dialog.close());
 search.addEventListener("input", render);
 filterCategory.addEventListener("change", render);
+
+function render() {
+  return renderList().catch(err => { listEl.innerHTML = `<div class="empty">${escapeHtml(err.message)}</div>`; });
+}
 
 initRoleSwitcher(render);
 render();

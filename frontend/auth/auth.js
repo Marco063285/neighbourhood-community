@@ -42,6 +42,32 @@ function showMessage(form, message, type) {
 }
 
 
+// BACKEND API (see backend/README.md)
+const NC_API = location.port === "3000" ? "/api" : "http://localhost:3000/api";
+
+async function callApi(path, body) {
+    let response;
+    try {
+        response = await fetch(NC_API + path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        });
+    } catch {
+        throw new Error("Cannot reach the server. Start the backend (npm start) and MySQL in XAMPP.");
+    }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Something went wrong.");
+    return data;
+}
+
+// Save the logged-in user (read by every page) and go to the home page
+function startSession(user) {
+    localStorage.setItem("nc_current_user", JSON.stringify(user));
+    window.location.href = "../index.html";
+}
+
+
 // BASIC EMAIL VALIDATION
 function validEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -52,7 +78,7 @@ function validEmail(email) {
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
-    loginForm.addEventListener("submit", function(event) {
+    loginForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
         let valid = true;
@@ -77,11 +103,16 @@ if (loginForm) {
             return;
         }
 
-        showMessage(
-            loginForm,
-            "Form validated successfully. Backend authentication is pending.",
-            "success"
-        );
+        try {
+            showMessage(loginForm, "Logging in...", "success");
+            const user = await callApi("/auth/login", {
+                email: email.value.trim(),
+                password: password.value
+            });
+            startSession(user);
+        } catch (error) {
+            showMessage(loginForm, error.message, "failure");
+        }
     });
 }
 
@@ -90,7 +121,7 @@ if (loginForm) {
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
-    registerForm.addEventListener("submit", function(event) {
+    registerForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
         let valid = true;
@@ -158,11 +189,23 @@ if (registerForm) {
             return;
         }
 
-        showMessage(
-            registerForm,
-            "Registration form validated successfully. Backend integration is pending.",
-            "success"
-        );
+        try {
+            showMessage(registerForm, "Creating your account...", "success");
+            const value = id => document.getElementById(id).value.trim();
+            const user = await callApi("/auth/register", {
+                firstName: value("firstName"),
+                lastName: value("lastName"),
+                email: value("email"),
+                phone: value("phone"),
+                address: value("address"),
+                houseNumber: value("houseNumber"),
+                neighbourhood: value("neighbourhood"),
+                password: password.value
+            });
+            startSession(user);
+        } catch (error) {
+            showMessage(registerForm, error.message, "failure");
+        }
     });
 }
 // ===================================
