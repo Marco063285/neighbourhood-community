@@ -1,7 +1,7 @@
 # Member 2 – Announcements & Events
 
 Module of the **Neighbourhood Community Web Application** (group DevOps001).
-Built with plain HTML, CSS and JavaScript, so it runs with no backend.
+HTML, CSS and JavaScript. Data is stored in the MySQL database through the backend API (`backend/`).
 
 ## What it does
 
@@ -17,41 +17,25 @@ Built with plain HTML, CSS and JavaScript, so it runs with no backend.
 
 ## Run it
 
-Open `announcements.html` in a browser (or use the VS Code "Live Server" extension).
-Use the role selector in the header to test as **Admin**, **Community Leader** or **Resident**.
-Data is saved in the browser (localStorage) and demo data is created on first run.
+Start MySQL (XAMPP) and the backend (`cd backend` → `npm start`), then open
+http://localhost:3000/announcements-events/announcements.html.
+Use **Demo login** in the menu to test as Admin, Community Leader or Resident.
 
 ## Files
 
 ```
 announcements.html     events.html
 css/style.css
-js/storage.js          ← all data access (the only file to change for the backend)
-js/common.js           ← helpers + temporary role switcher
+js/storage.js          ← all API calls (fetch)
+js/common.js           ← helpers (escape, dates, toast)
 js/announcements.js    js/events.js
-database/member2_schema.sql   ← my tables, for Member 4
 ```
 
 ## Integration with the other members
 
-- **Member 1 (users & login):** I need the logged-in user as `{ id, name, role }`, with roles
-  `Admin`, `Community Leader`, `Resident`. Then `Store.currentUser()` reads it and the role switcher is removed.
-- **Member 4 (database & dashboard):** my tables are in `database/member2_schema.sql`
-  (`announcements`, `events`, `event_registrations`, all linked to `users.id`).
-  For the dashboard: total announcements, upcoming events, registrations per event.
-- **Backend:** each function in `js/storage.js` maps to one API route, so moving to a real database is a
-  one-file change:
-
-| Function | Route |
-|---|---|
-| `listAnnouncements()` | `GET /api/announcements` |
-| `saveAnnouncement()` | `POST /api/announcements` · `PUT /api/announcements/:id` |
-| `deleteAnnouncement()` | `DELETE /api/announcements/:id` |
-| `listEvents()` | `GET /api/events` |
-| `saveEvent()` | `POST /api/events` · `PUT /api/events/:id` |
-| `deleteEvent()` | `DELETE /api/events/:id` |
-| `registrations(id)` | `GET /api/events/:id/registrations` |
-| `register(id)` / `unregister(id)` | `POST` / `DELETE /api/events/:id/register` |
+- **Member 1:** login saves `{ id, name, role, token }` in `localStorage` (`nc_current_user`); this module reads it.
+- **Database:** tables `announcements`, `events`, `event_registrations` in `database/schema.sql`.
+- **API routes:** see `backend/README.md`.
 
 ## Git workflow
 

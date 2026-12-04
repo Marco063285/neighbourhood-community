@@ -1,117 +1,64 @@
 /*
  * Data layer for Member 2 (Announcements & Events).
- * Today: saves to localStorage so the module works with no backend.
- * Later: replace the body of each function with fetch() calls to the
- * shared API (see README "Integration"). The pages never touch storage
- * directly, so nothing else has to change.
+ * All data now comes from the backend API (MySQL database).
+ * Start the backend first:  cd backend  ->  npm start
  */
 const Store = (() => {
-  const KEYS = { ann: "nc_announcements", evt: "nc_events", reg: "nc_registrations", user: "nc_current_user" };
+  // Same server when the site is opened from http://localhost:3000,
+  // otherwise (Live Server, double-click on the file) call it directly.
+  const API = location.port === "3000" ? "/api" : "http://localhost:3000/api";
+  const USER_KEY = "nc_current_user";
+  const GUEST = { id: null, name: "Guest", role: "Guest", token: null };
 
-  function read(key, fallback) {
-    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-    catch { return fallback; }
-  }
-  function write(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ }
-  }
-  const newId = () => Date.now() + Math.floor(Math.random() * 1000);
-  const now = () => new Date().toISOString();
-
-  // ---- Current user (owned by Member 1; mocked here) ----
-  // Roles match the brief: Admin, Community Leader, Resident.
+  // ---- Current user (saved by the login page / the demo role switcher) ----
   function currentUser() {
-    return read(KEYS.user, { id: 1, name: "Demo Admin", role: "Admin" });
-  }
-  function setRole(role) {
-    const names = { "Admin": "Demo Admin", "Community Leader": "Demo Leader", "Resident": "Demo Resident" };
-    const ids = { "Admin": 1, "Community Leader": 2, "Resident": 3 };
-    write(KEYS.user, { id: ids[role], name: names[role], role });
+    try { return JSON.parse(localStorage.getItem(USER_KEY)) || GUEST; }
+    catch { return GUEST; }
   }
   const canManage = (u = currentUser()) => u.role === "Admin" || u.role === "Community Leader";
 
-  // ---- Seed demo data on first run ----
-  function seed() {
-    if (read(KEYS.ann, null) === null) {
-      write(KEYS.ann, [
-        { id: 101, title: "Water cut on Saturday", content: "Water will be cut from 8:00 to 14:00 for pipe repairs. Please store water on Friday.", category: "Urgent", pinned: true, authorId: 1, authorName: "Demo Admin", createdAt: now(), updatedAt: now() },
-        { id: 102, title: "Neighbourhood clean-up results", content: "Thank you to the 40 residents who joined last week's clean-up.", category: "General", pinned: false, authorId: 2, authorName: "Demo Leader", createdAt: now(), updatedAt: now() }
-      ]);
+  // ---- One function for every API call ----
+  async function api(path, options = {}) {
+    const headers = { "Content-Type": "application/json" };
+    const token = currentUser().token;
+    if (token) headers.Authorization = `Bearer ${token}`;
+
+    let res;
+    try {
+      res = await fetch(API + path, { ...options, headers, body: options.body && JSON.stringify(options.body) });
+    } catch {
+      throw new Error("Cannot reach the server. Start the backend (npm start) and MySQL in XAMPP.");
     }
-    if (read(KEYS.evt, null) === null) {
-      const inDays = d => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
-      write(KEYS.evt, [
-        { id: 201, title: "Community meeting", description: "Monthly meeting to discuss security and road repairs.", location: "Community hall", date: inDays(5), time: "16:00", capacity: 60, authorId: 1, createdAt: now() },
-        { id: 202, title: "Youth football tournament", description: "Teams of 7. Register to play or to volunteer.", location: "School field", date: inDays(12), time: "09:00", capacity: 20, authorId: 2, createdAt: now() }
-      ]);
+    if (res.status === 401) {
+      try { localStorage.removeItem(USER_KEY); } catch {}
+      throw new Error("Please log in first.");
     }
-    if (read(KEYS.reg, null) === null) write(KEYS.reg, []);
+    if (res.status === 204) return null;
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Something went wrong.");
+    return data;
   }
 
   // ---- Announcements ----
-  async function listAnnouncements() {
-    return read(KEYS.ann, []).sort((a, b) => (b.pinned - a.pinned) || b.createdAt.localeCompare(a.createdAt));
-  }
-  async function saveAnnouncement(data) {
-    if (!canManage()) throw new Error("Only administrators and community leaders can publish announcements.");
-    const list = read(KEYS.ann, []);
-    const u = currentUser();
-    if (data.id) {
-      const i = list.findIndex(a => a.id === data.id);
-      if (i === -1) throw new Error("Announcement not found.");
-      list[i] = { ...list[i], ...data, updatedAt: now() };
-    } else {
-      list.push({ ...data, id: newId(), authorId: u.id, authorName: u.name, createdAt: now(), updatedAt: now() });
-    }
-    write(KEYS.ann, list);
-  }
-  async function deleteAnnouncement(id) {
-    if (!canManage()) throw new Error("Not allowed.");
-    write(KEYS.ann, read(KEYS.ann, []).filter(a => a.id !== id));
-  }
+  const listAnnouncements = () => api("/announcements");
+  const saveAnnouncement = data => data.id
+    ? api(`/announcements/${data.id}`, { method: "PUT", body: data })
+    : api("/announcements", { method: "POST", body: data });
+  const deleteAnnouncement = id => api(`/announcements/${id}`, { method: "DELETE" });
 
   // ---- Events ----
-  async function listEvents() {
-    return read(KEYS.evt, []).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-  }
-  async function saveEvent(data) {
-    if (!canManage()) throw new Error("Only administrators and community leaders can manage events.");
-    const list = read(KEYS.evt, []);
-    if (data.id) {
-      const i = list.findIndex(e => e.id === data.id);
-      if (i === -1) throw new Error("Event not found.");
-      list[i] = { ...list[i], ...data };
-    } else {
-      list.push({ ...data, id: newId(), authorId: currentUser().id, createdAt: now() });
-    }
-    write(KEYS.evt, list);
-  }
-  async function deleteEvent(id) {
-    if (!canManage()) throw new Error("Not allowed.");
-    write(KEYS.evt, read(KEYS.evt, []).filter(e => e.id !== id));
-    write(KEYS.reg, read(KEYS.reg, []).filter(r => r.eventId !== id));
-  }
+  // Each event comes with registeredCount and isRegistered (for the current user).
+  const listEvents = () => api("/events");
+  const saveEvent = data => data.id
+    ? api(`/events/${data.id}`, { method: "PUT", body: data })
+    : api("/events", { method: "POST", body: data });
+  const deleteEvent = id => api(`/events/${id}`, { method: "DELETE" });
 
   // ---- Event registration (participation) ----
-  async function registrations(eventId) {
-    return read(KEYS.reg, []).filter(r => r.eventId === eventId);
-  }
-  async function register(eventId) {
-    const u = currentUser();
-    const regs = read(KEYS.reg, []);
-    const evt = read(KEYS.evt, []).find(e => e.id === eventId);
-    if (!evt) throw new Error("Event not found.");
-    if (regs.some(r => r.eventId === eventId && r.userId === u.id)) throw new Error("You are already registered.");
-    if (evt.capacity && regs.filter(r => r.eventId === eventId).length >= evt.capacity) throw new Error("This event is full.");
-    regs.push({ id: newId(), eventId, userId: u.id, userName: u.name, registeredAt: now() });
-    write(KEYS.reg, regs);
-  }
-  async function unregister(eventId) {
-    const u = currentUser();
-    write(KEYS.reg, read(KEYS.reg, []).filter(r => !(r.eventId === eventId && r.userId === u.id)));
-  }
+  const registrations = eventId => api(`/events/${eventId}/registrations`); // Admin / Leader only
+  const register = eventId => api(`/events/${eventId}/register`, { method: "POST" });
+  const unregister = eventId => api(`/events/${eventId}/register`, { method: "DELETE" });
 
-  seed();
-  return { currentUser, setRole, canManage, listAnnouncements, saveAnnouncement, deleteAnnouncement,
+  return { API, currentUser, canManage, listAnnouncements, saveAnnouncement, deleteAnnouncement,
            listEvents, saveEvent, deleteEvent, registrations, register, unregister };
 })();

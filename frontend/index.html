@@ -65,10 +65,10 @@
         <div class="icon">📊</div><h3>Admin Dashboard</h3>
         <p>Statistics and community overview.</p><span class="tag">Member 4</span>
       </a>
-      <div class="module soon">
+      <a class="module" href="auth/login.html">
         <div class="icon">👤</div><h3>Account &amp; Login</h3>
-        <p>Registration, login and resident profiles.</p><span class="tag">Member 1 · soon</span>
-      </div>
+        <p>Registration, login and resident profiles.</p><span class="tag">Member 1</span>
+      </a>
     </div>
 
     <div class="columns">
@@ -100,7 +100,11 @@
       const evts = (await Store.listEvents()).filter(e => e.date >= today).slice(0, 3);
       if (evts.length) document.getElementById("upcomingEvents").innerHTML = evts.map(e =>
         `<div class="item"><strong>${esc(e.title)}</strong><span>📅 ${fmt(e.date)} at ${esc(e.time)} · 📍 ${esc(e.location)}</span></div>`).join("");
-    })();
+    })().catch(err => {
+      const msg = `<p class="empty">${esc(err.message)}</p>`;
+      document.getElementById("latestAnnouncements").innerHTML = msg;
+      document.getElementById("upcomingEvents").innerHTML = msg;
+    });
   </script>
 </body>
 </html>
