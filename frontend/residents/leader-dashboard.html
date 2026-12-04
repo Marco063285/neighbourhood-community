@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Leader Dashboard</title>
+    <link rel="stylesheet" href="profile.css">
+
+    <style>
+        .leader-banner {
+            background: #1762b5;
+            color: white;
+            padding: 28px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .leader-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .leader-card h3 {
+            color: #123b70;
+            margin-bottom: 12px;
+        }
+
+        .leader-card p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .leader-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .leader-actions a {
+            background: #1762b5;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="../index.html" class="brand">Neighbourhood Community</a>
+    <nav><a href="../auth/login.html">Logout</a></nav>
+</header>
+
+<div class="page-container">
+
+    <aside class="sidebar">
+        <h3>Leader Menu</h3>
+        <a href="leader-dashboard.html" class="active">Dashboard</a>
+        <a href="profile.html">My Profile</a>
+        <a href="account-settings.html">Account Settings</a>
+    </aside>
+
+    <main class="main-content">
+
+        <section class="leader-banner">
+            <h1>Community Leader Dashboard</h1>
+            <p>Welcome! Stay connected with the residents in your community.</p>
+        </section>
+
+        <div class="leader-card">
+            <h3>Community Overview</h3>
+            <p>Monitor community activities and resident information
+                assigned to your neighbourhood.</p>
+        </div>
+
+        <div class="leader-card">
+            <h3>Resident Coordination</h3>
+            <p>Access resident information and coordinate community
+                activities within your assigned area.</p>
+
+            <div class="leader-actions">
+                <a href="profile.html">My Profile</a>
+                <a href="../announcements-events/events.html">Community Events</a>
+            </div>
+        </div>
+
+        <div class="leader-card">
+            <h3>Community Responsibilities</h3>
+            <p>
+                • Coordinate communication with residents.<br><br>
+                • Support neighbourhood activities.<br><br>
+                • Assist with community announcements.<br><br>
+                • Help residents communicate their concerns.
+            </p>
+        </div>
+
+    </main>
+</div>
+
+<footer>
+    &copy; 2026 Neighbourhood Community. All rights reserved.
+</footer>
+
+</body>
+</html>
